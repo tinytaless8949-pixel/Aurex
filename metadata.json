@@ -1,0 +1,6 @@
+{
+  "name": "AUREX",
+  "description": "AUREX — Luxury Multilingual AI Assistant, Neural Core & Verified Rewards Wallet",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

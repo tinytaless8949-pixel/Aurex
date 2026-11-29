@@ -1,0 +1,109 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Orbitron', sans-serif;
+    --font-sans: 'Manrope', 'Noto Sans Kannada', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  html, body {
+    font-family: var(--font-sans);
+    background-color: #050814;
+    color: #f1f5f9;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Compositor-only orbital animations strictly contained inside circular core */
+@keyframes aurex-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes aurex-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes aurex-pulse-inner {
+  0%, 100% {
+    transform: scale(0.96);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+}
+
+@keyframes aurex-wave-bar {
+  0%, 100% {
+    transform: scaleY(0.35);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.animate-aurex-orbit {
+  animation: aurex-spin-slow 16s linear infinite;
+  will-change: transform;
+}
+
+.animate-aurex-orbit-fast {
+  animation: aurex-spin-slow 4.5s linear infinite;
+  will-change: transform;
+}
+
+.animate-aurex-orbit-reverse {
+  animation: aurex-spin-reverse 11s linear infinite;
+  will-change: transform;
+}
+
+.animate-aurex-inner-pulse {
+  animation: aurex-pulse-inner 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-aurex-wave {
+  animation: aurex-wave-bar 0.75s ease-in-out infinite;
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-aurex-orbit,
+  .animate-aurex-orbit-fast,
+  .animate-aurex-orbit-reverse,
+  .animate-aurex-inner-pulse,
+  .animate-aurex-wave {
+    animation: none !important;
+  }
+}
+
+/* Safe area padding for Android/iOS bottom bars */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
