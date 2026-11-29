@@ -24,8 +24,14 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Configure Preinstalled Android SDK
+        run: |
+          SDK_ROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+          SDKMGR="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMGR" --licenses > /dev/null 2>&1 || true
+          "$SDKMGR" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Set up Gradle 8.7
         uses: gradle/actions/setup-gradle@v4
@@ -51,12 +57,12 @@ jobs:
           path: AUREX.apk
 
       - name: Publish GitHub Release with AUREX.apk
-        if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
+        if: github.event_name != 'pull_request'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('v1.0.{0}', github.run_number) }}
-          name: AUREX Android Release (Debug Build)
+          name: AUREX Android v1.0.${{ github.run_number }} (Debug APK)
           body: |
-            Automated AUREX Android APK build.
-            Note: Built as a Debug APK because production release keystore secrets are not yet configured.
+            Automated AUREX Android APK build (`com.aurex.assistant`).
+            Note: This build is a Debug APK for testing on Android devices (release keystore secrets are not configured yet).
           files: AUREX.apk
